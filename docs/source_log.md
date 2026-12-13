@@ -1,28 +1,45 @@
 # Source log and verification notes
 
-Research snapshot: 11 December 2026. Public files can change; re-fetch before campaign activation.
+Research snapshot: 11 December 2026; reviewed 13 December 2026. Public files can change. Re-fetch the exact property/app and seller account before campaign activation.
 
-## Verification 1 — JioHotstar (sample rows 1–2; CTV/video)
-- `https://www.jiohotstar.com/ads.txt` returned HTTP 200 and a long ads.txt file. It includes Google, PubMatic, OpenX, AppNexus, Magnite/Telaria/Tremorhub and other entries, with both DIRECT and RESELLER relationships. The same content was also returned at `https://www.hotstar.com/ads.txt`.
-- What this supports: the domain publishes an ads.txt authorization list and declares multiple programmatic selling relationships.
-- What it does **not** prove: that each listed seller currently serves JioHotstar, that a given account ID is active, or that the list authorizes a specific CTV app/inventory package. For CTV/app supply, require the app's store identity, app-ads.txt, inventorypartnerdomain (if shared inventory), bid-request app bundle/store URL and sellers.json/SChain checks. The 330M and 130.4M reach figures and ₹218/₹260 floors remain unverified.
+## Verification 1 — JioHotstar (sample rows 1–2; web-domain evidence only)
 
-## Verification 2 — Netflix (sample row 5; CTV/video)
-- `https://www.netflix.com/ads.txt` returned HTTP 200 with `netflix.com, 1, DIRECT` and `OWNERDOMAIN=netflix.com` (file states last modified 2024-05-28).
-- Netflix official programmatic buyer pages:
-  - `https://advertising.netflix.com/en-us/article/targeting-for-our-programmatic-buyers` says Netflix has partnered with DSPs and describes demographic/geographic, content, audience, device, language and dayparting targeting.
-  - `https://advertising.netflix.com/en-gb/article/ad-formats-for-our-programmatic-buyers` says standard video ads are available programmatically as pre-roll and mid-roll, 10–75 seconds.
-- What this supports: Netflix documents programmatic video access and publishes an ads.txt file. The ads.txt entry itself identifies Netflix as a direct seller but does not name a DSP/SSP account list.
-- What it does **not** prove: India market eligibility, CTV-only reach of 30M, Hindi/English audience split, the ₹650 floor, or availability via the specific DV360 deal in this sample. The official page is global/market-agnostic; require market-specific deal confirmation and seller/supply-path details.
+- `https://www.jiohotstar.com/ads.txt` returned HTTP 200 in the original research pass and listed Google, PubMatic, OpenX, AppNexus, Magnite/Telaria/Tremorhub and other DIRECT/RESELLER declarations. The same content was reported at `https://www.hotstar.com/ads.txt`.
+- Supports: a publisher-facing domain declares programmatic seller relationships.
+- Does not prove: a specific seller account is active; that the declarations cover a particular mobile app or CTV app; that the supplied reach or floor is correct; or that a specific DV360 deal is available. Obtain app/store identity, app-ads.txt, inventorypartnerdomain where relevant, sellers.json and bid-request SupplyChain evidence.
 
-## Verification 3 — NDTV (sample rows 9–11; web + app)
-- `https://www.ndtv.com/ads.txt` returned HTTP 200 and declares Google, AdOmega, AdPushup, Rubicon Project, PubMatic, Amazon Publisher Services and other ad systems, with DIRECT and RESELLER records.
-- What this supports: NDTV.com publishes a substantial ads.txt authorization file, consistent with programmatic monetization of the web property.
-- What it does **not** prove: that all listed partners are active, that each is authorized for every NDTV property, or that NDTV app inventory uses the same file. The sample's ndtv.com, ndtv.in and NDTV app rows need separate property/app IDs, app-ads.txt, geo, language and reach de-duplication evidence.
+## Verification 2 — Netflix (sample row 5; market eligibility unresolved)
+
+- `https://www.netflix.com/ads.txt` was reported as HTTP 200 in the original research pass, with `netflix.com, 1, DIRECT` and owner-domain information.
+- Netflix's programmatic buyer information: `https://advertising.netflix.com/en-us/article/targeting-for-our-programmatic-buyers` and ad formats: `https://advertising.netflix.com/en-gb/article/ad-formats-for-our-programmatic-buyers`. These describe programmatic video buying and targeting, but are market-agnostic.
+- Netflix Help Center explains that an ad-supported plan may be unavailable in a region: `https://help.netflix.com/en/node/127865`. This page does not, by itself, establish India-specific commercial eligibility for the inventory row.
+- Secondary trade reporting cited in the proposed patch suggested no India ad-tier launch; that is not sufficient evidence for a categorical product-status assertion. Therefore this dataset marks India eligibility **unconfirmed** and holds the row pending written confirmation from Netflix or its authorized seller.
+- Does not prove: India eligibility, the 30M CTV reach, Hindi/English share, ₹650 floor, deal type or a DV360 deal path.
+
+## Verification 3 — NDTV (sample rows 9–11; web and app evidence kept separate)
+
+- `https://www.ndtv.com/ads.txt` was reported as HTTP 200 in the original research pass and declared Google, AdOmega, AdPushup, Rubicon Project, PubMatic, Amazon Publisher Services and other ad systems.
+- NDTV's official apps page, `https://www.ndtv.com/apps`, links to its Hindi destination and describes NDTV News content in English, Hindi, Marathi and more. This supports the existence of Hindi content, not a particular impression share.
+- Android app listing: `https://play.google.com/store/apps/details?id=com.july.ndtv&hl=en`; iOS listing: `https://apps.apple.com/in/app/ndtv/id377869410`.
+- What remains unverified: ndtv.in and the NDTV app do not inherit ndtv.com's ads.txt declarations automatically; app-ads.txt and exact seller-account/SChain checks are still required. App language mix, UP reach, women 25–34 reach and floor also remain unverified.
+
+## Language-label review
+
+- The raw export says bhaskar.com = Marathi, Zee News app = Punjabi and ndtv.in = English.
+- NDTV's official app/site navigation identifies ndtv.in as its Hindi destination, so the cleaned file records Hindi as a publisher/property-level correction while explicitly leaving impression share unverified.
+- Hindi is a plausible candidate for bhaskar.com and Zee News, but the supplied evidence does not establish page/app-level language distribution. Their source labels are preserved and the Hindi candidate is marked unverified. Do not use those candidate labels as targeting facts.
+
+## Meta / WhatsApp inventory interpretation
+
+- Meta's Audience Network documentation describes monetization of third-party mobile apps through Meta advertising: `https://www.facebook.com/business/help/2122368217844346` and `https://www.facebook.com/audiencenetwork/resources/glossary`.
+- This does not establish that the supplied facebook.com web row is Facebook in-app inventory or that it is available through DV360. The row is rejected **as listed**, pending exact product, placement and seller/deal evidence.
+- The whatsapp.com web-display row likewise contains no named ad product, placement or authorized seller path. It is rejected **as listed**, not as a universal statement about all WhatsApp advertising products.
 
 ## Standards reference
-- IAB Tech Lab, sellers.json: `https://iabtechlab.com/sellers-json/`. Explains that sellers.json identifies direct sellers/intermediaries and works with ads.txt/app-ads.txt and the OpenRTB SupplyChain object.
-- The Trade Desk inventory best practices: `https://open.thetradedesk.com/seller/docsApp/GuidesSeller/ssp/doc/InventoryBestPractices`. Explains ads.txt for web publishers, app-ads.txt for mobile/CTV apps and shared streaming inventory, sellers.json for exchanges/intermediaries, and inventorypartnerdomain for shared CTV supply.
+
+- IAB Tech Lab sellers.json: `https://iabtechlab.com/sellers-json/`. sellers.json identifies seller entities and works with ads.txt/app-ads.txt and the OpenRTB SupplyChain object.
+- The Trade Desk inventory best practices: `https://open.thetradedesk.com/seller/docsApp/GuidesSeller/ssp/doc/InventoryBestPractices`. Describes ads.txt for web, app-ads.txt for apps/CTV, sellers.json and inventorypartnerdomain for shared CTV supply.
 
 ## Verification method and caveat
-For each selected row, I checked the publisher-facing transparency file and/or official ad-sales documentation. A public ads.txt record is an authorization declaration, not proof of live delivery, bid volume, current commercial access, or the accuracy of the supplied reach/CPM. Final activation QA must validate the exact seller account against the SSP's current sellers.json and inspect the OpenRTB `schain` on sampled bid requests.
+
+A public ads.txt/app-ads.txt record is an authorization declaration, not proof of live delivery, bid volume, current commercial access, audience composition, reach, price or campaign eligibility. Full activation QA must validate the exact seller account against the current sellers.json and inspect the OpenRTB `schain` on sampled bid requests. The optional script in this repository checks Google DIRECT IDs only; it is not a complete supply-path audit.
