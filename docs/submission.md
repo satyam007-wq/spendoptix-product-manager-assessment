@@ -22,7 +22,7 @@ Other issues include mixed domain/brand/app labels, ambiguous “Mobile OTT” t
 
 | Publisher | Evidence | Verdict / limitation |
 |---|---|---|
-| **JioHotstar** (rows 1–2) | Domain ads.txt lists Google, PubMatic, OpenX, AppNexus and Magnite, among others. | Domain-level declaration only; not proof for a particular app/CTV SKU, seller account, reach or floor. |
+| **JioHotstar** (rows 1–2) | Live domain ads.txt lists Google, PubMatic, OpenX, AppNexus, Telaria and Rubicon Project entries, among others. | Domain-level declaration only; not proof for a particular app/CTV SKU, seller account, reach or floor. |
 | **Netflix** (row 5) | ads.txt lists `netflix.com, DIRECT`; official programmatic buyer pages support programmatic video in some markets. | India eligibility and the sample's reach/floor/deal path are not established. Hold pending authorized-seller confirmation. |
 | **NDTV** (rows 9–11) | ndtv.com ads.txt lists Google, AdOmega, AdPushup, Rubicon, PubMatic and Amazon; Android app `com.july.ndtv` (NDTV Convergence). | Web authorization does not automatically cover ndtv.in or the app. App supply path and audience dimensions remain unverified. |
 
