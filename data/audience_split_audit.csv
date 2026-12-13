@@ -1,0 +1,13 @@
+dimension,segment,share,unit,audit_note
+gender,Male,62,%,100% combined
+gender,Female,38,%,100% combined
+age,18-24,18,%,100% combined
+age,25-34,26,%,100% combined
+age,35-44,24,%,100% combined
+age,45-54,14,%,100% combined
+age,55+,18,%,100% combined
+household_income,"Premium (₹1,00,000+)",4,%,Income bands total 101%; rounding or data error
+household_income,"Upper-Middle (₹60,000-99,999)",12,%,Income bands total 101%; rounding or data error
+household_income,"Middle (₹30,000-59,999)",27,%,Income bands total 101%; rounding or data error
+household_income,"Lower-Middle (₹15,000-29,999)",33,%,Income bands total 101%; rounding or data error
+household_income,"Value (under ₹15,000)",25,%,Income bands total 101%; rounding or data error
