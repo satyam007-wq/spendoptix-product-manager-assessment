@@ -9,7 +9,6 @@ An evidence-led review of a 16-row advertising-inventory export, focused on inve
 - `data/audience_split_audit.csv` — supplied TV9 Hindi audience split and arithmetic audit.
 - `docs/submission.md` — concise assignment response.
 - `docs/source_log.md` — public evidence, links and limitations.
-- `docs/interview_walkthrough.md` — suggested 30-minute interview presentation.
 - `src/validate_inventory.py` — offline checks for source integrity, schema, numeric values, classifications and audience totals.
 - `src/check_app_ads.py` — optional live check of Google DIRECT seller IDs in one app-ads.txt file against Google's sellers.json.
 
