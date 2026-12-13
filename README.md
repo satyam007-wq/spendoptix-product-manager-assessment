@@ -2,6 +2,22 @@
 
 An evidence-led review of a 16-row advertising-inventory export, focused on inventory trust and a Hindi-news planner brief.
 
+## Assignment brief and my understanding
+
+The way I understood this assignment was that SpendOptix wanted to evaluate how reliable its advertising inventory data was and how that data could be made more useful for media planners.
+
+I was given a sample inventory dataset containing 16 rows, along with a separate TV9 Hindi audience split.
+
+My task was to identify data-quality issues, assess the reliability of the inventory, verify selected publishers using publicly available information, and think about how the product should respond to a specific advertiser's targeting requirements.
+
+I approached the assignment from three perspectives:
+
+1. **Data quality** — identifying issues with publisher identity, reach, audience demographics, language, CPM and inventory availability.
+2. **Verification** — checking publicly available ads.txt information and other publisher evidence for JioHotstar, Netflix and NDTV, while distinguishing declared sellers from confirmed campaign eligibility.
+3. **Product experience** — considering how a media planner should see relevant inventory when some targeting information is missing or unverified.
+
+My overall objective was to make sure the platform doesn't simply show inventory as available, but helps planners understand whether it is actually reliable and suitable for their campaign.
+
 ## What is included
 
 - `data/raw_inventory.csv` — the 16 supplied rows, preserved as received.
