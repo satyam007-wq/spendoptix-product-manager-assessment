@@ -1,10 +1,10 @@
 # Source log and verification notes
 
-Research snapshot: 11 December 2026; reviewed 13 December 2026. Public files can change. Re-fetch the exact property/app and seller account before campaign activation.
+Research snapshot: 11 December 2026; live ads.txt rechecked 13 December 2026. Public files can change. Re-fetch the exact property/app and seller account before campaign activation.
 
 ## Verification 1 — JioHotstar (sample rows 1–2; web-domain evidence only)
 
-- `https://www.jiohotstar.com/ads.txt` returned HTTP 200 in the original research pass and listed Google, PubMatic, OpenX, AppNexus, Magnite/Telaria/Tremorhub and other DIRECT/RESELLER declarations. The same content was reported at `https://www.hotstar.com/ads.txt`.
+- A live fetch of `https://www.jiohotstar.com/ads.txt` on 13 December 2026 returned HTTP 200 and contained Google, PubMatic, OpenX, AppNexus, `telaria.com` and `rubiconproject.com` entries, among others. I did not find a literal `magnite.com` or `tremorhub.com` seller-domain line in that live response. Do not label those literal entries as Magnite without separate seller-entity confirmation.
 - Supports: a publisher-facing domain declares programmatic seller relationships.
 - Does not prove: a specific seller account is active; that the declarations cover a particular mobile app or CTV app; that the supplied reach or floor is correct; or that a specific DV360 deal is available. Obtain app/store identity, app-ads.txt, inventorypartnerdomain where relevant, sellers.json and bid-request SupplyChain evidence.
 
