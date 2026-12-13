@@ -5,8 +5,7 @@ A compact, evidence-led response to the SpendOptix inventory trust assignment.
 ## Contents
 - `data/cleaned_inventory.csv` — normalized 16-row sample with source values preserved and explicit QA dispositions.
 - `data/audience_split_audit.csv` — audience arithmetic and interpretation audit.
-- `docs/submission.md` — written product/data-quality response.
-- `docs/submission.md` is the complete written submission in Markdown format.
+- `docs/submission.md` — complete written product/data-quality submission.
 - `docs/source_log.md` — verification evidence, URLs and limitations.
 - `src/validate_inventory.py` — lightweight local QA script.
 
