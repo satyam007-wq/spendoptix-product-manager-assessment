@@ -2,6 +2,8 @@
 
 **Prepared: 13 December 2026 · Scope: 16-row sample export + supplied TV9 Hindi audience split**
 
+**Headline: 3 of 16 rows should not go into a plan as listed (Facebook and WhatsApp rejected, Netflix held). They carry 390M of 1,060M summed listed reach (37%, before overlap).** I would ship a sellability gate (verified, held, rejected) before better search. Success measures: share of rows verified (0 of 16 today) and planned lines failing DV360 activation (measure the baseline first).
+
 ## 1. Data-quality issues, ranked by planner risk
 
 | Rank | Issue | Why it matters / action |
@@ -20,9 +22,9 @@ Other issues include mixed domain/brand/app labels, ambiguous “Mobile OTT” t
 
 | Publisher | Evidence | Verdict / limitation |
 |---|---|---|
-| **JioHotstar** (rows 1–2) | Domain ads.txt declares multiple programmatic sellers. | Domain-level declaration only; not proof for a particular app/CTV SKU, seller account, reach or floor. |
-| **Netflix** (row 5) | ads.txt and official programmatic buyer pages support programmatic video in some markets. | India eligibility and the sample's reach/floor/deal path are not established. Hold pending authorized-seller confirmation. |
-| **NDTV** (rows 9–11) | ndtv.com ads.txt; official NDTV apps page; Android/iOS app listings. | Web authorization does not automatically cover ndtv.in or the app. App supply path and audience dimensions remain unverified. |
+| **JioHotstar** (rows 1–2) | Domain ads.txt lists Google, PubMatic, OpenX, AppNexus and Magnite, among others. | Domain-level declaration only; not proof for a particular app/CTV SKU, seller account, reach or floor. |
+| **Netflix** (row 5) | ads.txt lists `netflix.com, DIRECT`; official programmatic buyer pages support programmatic video in some markets. | India eligibility and the sample's reach/floor/deal path are not established. Hold pending authorized-seller confirmation. |
+| **NDTV** (rows 9–11) | ndtv.com ads.txt lists Google, AdOmega, AdPushup, Rubicon, PubMatic and Amazon; Android app `com.july.ndtv` (NDTV Convergence). | Web authorization does not automatically cover ndtv.in or the app. App supply path and audience dimensions remain unverified. |
 
 **Verification principle:** ads.txt/app-ads.txt lists authorized sellers; sellers.json identifies seller entities; OpenRTB `schain` exposes the transaction path. None alone proves reach, CPM, current delivery or India deal eligibility. See `docs/source_log.md` for URLs and limitations.
 
@@ -30,7 +32,15 @@ Other issues include mixed domain/brand/app labels, ambiguous “Mobile OTT” t
 
 **There is no defensible exact match in the supplied data.** The export has no state-level reach, women 25–34 distribution, joint audience base, mobile traffic share for web properties, or dated deal eligibility. A low floor and a publisher-level language label are not enough to claim a match.
 
-The product should return a clearly separated **“Potential candidates — targeting data incomplete”** group rather than a green/eligible result. Rows 7, 8 and 11 are app candidates to investigate; row 10 is a Hindi web-property candidate but its mobile share is unknown. Rows 6 and 8 have only unverified Hindi language candidates. Do not rank candidates by total reach as if it were eligible UP reach.
+Show these as "Potential candidates: targeting data incomplete", ordered by strength of language and mobile evidence, not reach. All lack UP and women 25–34 data.
+
+| Order | Candidate | Floor | Also missing |
+|---|---|---|---|
+| 1 | Dainik Bhaskar app | ₹60 | Bundle ID |
+| 2 | NDTV app | ₹80 | Hindi share |
+| 3 | ndtv.in | ₹60 | Mobile share |
+| 4 | Zee News app | ₹60 | Hindi verification, bundle ID |
+| 5 | bhaskar.com | ₹60 | Hindi verification, mobile share |
 
 For each result, show exact property/app ID, environment and format, language share and source, UP eligible reach, women 25–34 share and base, CPM currency/gross-net/deal type/validity, seller path and last-checked time. Missing fields should be visible and should prevent an exact-match badge.
 
