@@ -16,6 +16,18 @@ Files:
 - `tests/test_validate_inventory.py` — validation tests
 
 
+## Conclusion
+
+**SpendOptix should make inventory trustworthy before making it easier to search.**
+
+- **What I found:** Facebook and WhatsApp are rejected as listed, and Netflix is held pending India eligibility. These 3 of 16 rows carry 390M of 1,060M summed listed reach (37%, before audience overlap).
+- **What it means for planners:** the sample cannot confirm an exact match for Hindi news on mobile, women 25–34 in Uttar Pradesh, under ₹100. Candidates should be shown with their missing data clearly labelled.
+- **What I would build first:** a sellability gate that marks inventory as verified, held or rejected, with the evidence and last-checked date behind each status.
+- **How I would measure it:** the share of inventory verified (0 of 16 today) and the share of planned lines that fail DV360 activation (baseline to be measured).
+- **What I would validate next:** with the supply team, the property IDs, seller accounts, India deal eligibility and state-level audience data.
+
+The trade-off is that less reach may be shown as ready to plan. I would accept that to avoid presenting unconfirmed inventory as buyable.
+
 ## Run the checks
 
 Requires Python 3.9+. Run from the repository root (use `python3` if `python` is not found). The commands only read data and print results.
