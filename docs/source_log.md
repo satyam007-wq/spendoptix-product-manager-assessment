@@ -13,7 +13,7 @@ Research snapshot: 11 December 2026; live ads.txt rechecked 13 December 2026. Pu
 - `https://www.netflix.com/ads.txt` was reported as HTTP 200 in the original research pass, with `netflix.com, 1, DIRECT` and owner-domain information.
 - Netflix's programmatic buyer information: `https://advertising.netflix.com/en-us/article/targeting-for-our-programmatic-buyers` and ad formats: `https://advertising.netflix.com/en-gb/article/ad-formats-for-our-programmatic-buyers`. These describe programmatic video buying and targeting, but are market-agnostic.
 - Netflix Help Center explains that an ad-supported plan may be unavailable in a region: `https://help.netflix.com/en/node/127865`. This page does not, by itself, establish India-specific commercial eligibility for the inventory row.
-- Secondary trade reporting cited in the proposed patch suggested no India ad-tier launch; that is not sufficient evidence for a categorical product-status assertion. Therefore this dataset marks India eligibility **unconfirmed** and holds the row pending written confirmation from Netflix or its authorized seller.
+- Secondary trade reporting suggested no India ad-tier launch; that is not sufficient evidence for a categorical product-status assertion. Therefore this dataset marks India eligibility **unconfirmed** and holds the row pending written confirmation from Netflix or its authorized seller.
 - Does not prove: India eligibility, the 30M CTV reach, Hindi/English share, ₹650 floor, deal type or a DV360 deal path.
 
 ## Verification 3 — NDTV (sample rows 9–11; web and app evidence kept separate)
